@@ -1,0 +1,218 @@
+@page "/projects"
+@* SkillSnaps.Client/Components/ProjectList.razor *@
+@using SkillSnaps.Shared.Models
+@using SkillSnaps.Client.Services
+@using Microsoft.AspNetCore.Components.Forms
+@using System.ComponentModel.DataAnnotations
+@inject ProjectService ProjectService
+@inject UserSessionService Session
+
+<h3>Projects</h3>
+
+<div class="project-flex-container">
+    <div class="project-list-col">
+        
+        <ul class="project-list">
+            @if (projects == null)
+            {
+                <li>Loading projects...</li>
+            }
+            else if (!projects.Any())
+            {
+                <li class="project-placeholder">
+                    <img src="/images/project-placeholder.png" alt="No projects" style="width:80px;opacity:0.5;margin-bottom:0.5rem;" />
+                    <div>No projects found.<br /><span style="color:#888;font-size:0.95rem;">Add your first project to get started!</span></div>
+                </li>
+            }
+            else
+            {
+                @foreach (var project in projects)
+                {
+                    <li class="project-card">
+                        <strong class="project-title">@project.Title</strong><br />
+                        <span class="project-desc">@project.Description</span><br />
+                        @if (Session.Role == "Admin")
+                        {
+                            <button class="project-btn edit" @onclick="() => EditProject(project)">Edit</button>
+                            <button class="project-btn delete" @onclick="() => DeleteProject(project.Id)">Delete</button>
+                        }
+                    </li>
+                }
+            }
+        </ul>
+    </div>
+    @if (Session.Role == "Admin")
+    {
+        <div class="project-form-col">
+            <h3>@(editingProject != null ? "Edit Project" : "Add New Project")</h3>
+            <EditForm Model="editingProject ?? newProject" OnValidSubmit="HandleValidSubmit">
+                <DataAnnotationsValidator />
+                <ValidationSummary />
+                <input @bind="(editingProject ?? newProject).Title" placeholder="Project Title" />
+                <ValidationMessage For="@(() => (editingProject ?? newProject).Title)" />
+                <br />
+                <input @bind="(editingProject ?? newProject).Description" placeholder="Project Description" />
+                <ValidationMessage For="@(() => (editingProject ?? newProject).Description)" />
+                <br />
+                <button type="submit">@((editingProject != null) ? "Update" : "Add Project")</button>
+                @if (editingProject != null)
+                {
+                    <button type="button" @onclick="CancelEdit">Cancel</button>
+                }
+            </EditForm>
+        </div>
+    }
+</div>
+
+@code {
+    private List<Project>? projects;
+    private Project newProject = new();
+    private Project? editingProject;
+
+    protected override async Task OnInitializedAsync()
+    {
+        projects = await ProjectService.GetProjectsAsync();
+    }
+
+    private async Task HandleValidSubmit()
+    {
+        try
+        {
+            if (editingProject != null)
+            {
+                await ProjectService.UpdateProjectAsync(editingProject);
+                editingProject = null;
+            }
+            else
+            {
+                // Set PortfolioUserId before adding
+                if (Session.PortfolioUserId.HasValue)
+                {
+                    newProject.PortfolioUserId = Session.PortfolioUserId.Value;
+                    Console.WriteLine($"Creating project for PortfolioUserId: {newProject.PortfolioUserId}");
+
+                }
+                await ProjectService.AddProjectAsync(newProject);
+                newProject = new();
+            }
+
+            projects = await ProjectService.GetProjectsAsync();
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Failed to save project: {ex.Message}");
+        }
+    }
+
+    private void EditProject(Project project)
+    {
+        editingProject = new Project
+        {
+            Id = project.Id,
+            Title = project.Title,
+            Description = project.Description
+        };
+    }
+
+    private async Task DeleteProject(int id)
+    {
+        try
+        {
+            await ProjectService.DeleteProjectAsync(id);
+            projects = await ProjectService.GetProjectsAsync();
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Failed to delete project: {ex.Message}");
+        }
+    }
+
+    private void CancelEdit()
+    {
+        editingProject = null;
+    }
+}
+
+<style>
+    .project-flex-container {
+        display: flex;
+        gap: 2.5rem;
+        align-items: flex-start;
+        margin: 2rem 0 1rem 0;
+        flex-wrap: wrap;
+    }
+    .project-list-col {
+        flex: 2 1 350px;
+        min-width: 300px;
+    }
+    .project-form-col {
+        flex: 1 1 320px;
+        min-width: 260px;
+        background: #faf8fc;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(58,6,71,0.04);
+        padding: 1.5rem 1.2rem 1.2rem 1.2rem;
+        margin-top: 2.2rem;
+    }
+    .project-list {
+        list-style: none;
+        padding: 0;
+        margin: 0 auto;
+        max-width: 600px;
+    }
+    .project-list li {
+        margin-bottom: 1.5rem;
+    }
+    .project-card {
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        padding: 1.2rem 1rem 1rem 1rem;
+        transition: box-shadow 0.2s;
+    }
+    .project-card:hover {
+        box-shadow: 0 4px 16px rgba(0,0,0,0.10);
+    }
+    .project-title {
+        font-size: 1.2rem;
+        color: #222;
+    }
+    .project-desc {
+        color: #555;
+        font-size: 1.05rem;
+        margin-bottom: 0.5rem;
+        display: block;
+    }
+    .project-btn {
+        margin-right: 0.5rem;
+        padding: 0.3rem 0.9rem;
+        border-radius: 5px;
+        border: none;
+        font-size: 1rem;
+        cursor: pointer;
+        background: #f0f0f0;
+        color: #333;
+        transition: background 0.15s;
+    }
+    .project-btn.edit {
+        background: #e0f7fa;
+        color: #00796b;
+    }
+    .project-btn.edit:hover {
+        background: #b2ebf2;
+    }
+    .project-btn.delete {
+        background: #ffebee;
+        color: #c62828;
+    }
+    .project-btn.delete:hover {
+        background: #ffcdd2;
+    }
+    .project-placeholder {
+        text-align: center;
+        color: #888;
+        padding: 2rem 0 1rem 0;
+        font-size: 1.1rem;
+    }
+    
+</style>

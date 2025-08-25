@@ -1,0 +1,45 @@
+@page "/register"
+@using System.ComponentModel.DataAnnotations
+@using SkillSnaps.Client.Services   
+@using SkillSnaps.Shared.Models
+@using SkillSnaps.Shared.Auth
+
+
+@inject AuthService Auth
+@inject NavigationManager Nav
+
+<h3>Register</h3>
+
+<EditForm Model="registerModel" OnValidSubmit="HandleRegister">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+
+    <div>
+        <label>Email:</label>
+        <InputText @bind-Value="registerModel.Email" class="form-control" />
+    </div>
+
+    <div>
+        <label>Password:</label>
+        <InputText @bind-Value="registerModel.Password" type="password" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-success">Register</button>
+</EditForm>
+
+@code {
+    private RegisterDto registerModel = new();
+
+    private async Task HandleRegister()
+    {
+        var success = await Auth.RegisterAsync(registerModel);
+        if (success)
+        {
+            Nav.NavigateTo("/login");
+        }
+        else
+        {
+            // Optional: show error message
+        }
+    }
+}

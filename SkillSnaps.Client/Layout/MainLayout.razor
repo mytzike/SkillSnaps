@@ -1,0 +1,32 @@
+﻿@using SkillSnaps.Client.Services
+@inherits LayoutComponentBase
+<div class="page">
+    <div class="sidebar">
+        <NavMenu />
+    </div>
+
+    <main>
+
+        @inject AuthService AuthService
+        @inject UserSessionService Session
+        @inject NavigationManager Nav
+        <div class="top-row px-4">
+            @if (!string.IsNullOrEmpty(Session.UserId))
+            {
+                <button @onclick="Logout">Logout</button>
+            }
+        </div>
+@code {
+    private async Task Logout()
+    {
+        await AuthService.LogoutAsync();
+        Session.ClearSession();
+        Nav.NavigateTo("/login");
+    }
+}
+
+        <article class="content px-4">
+            @Body
+        </article>
+    </main>
+</div>

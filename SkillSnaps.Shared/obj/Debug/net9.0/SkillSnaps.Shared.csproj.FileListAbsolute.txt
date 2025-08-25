@@ -1,0 +1,11 @@
+C:\Users\Kasutaja\SkillSnaps\SkillSnaps.Shared\bin\Debug\net9.0\SkillSnaps.Shared.deps.json
+C:\Users\Kasutaja\SkillSnaps\SkillSnaps.Shared\bin\Debug\net9.0\SkillSnaps.Shared.dll
+C:\Users\Kasutaja\SkillSnaps\SkillSnaps.Shared\bin\Debug\net9.0\SkillSnaps.Shared.pdb
+C:\Users\Kasutaja\SkillSnaps\SkillSnaps.Shared\obj\Debug\net9.0\SkillSnaps.Shared.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Kasutaja\SkillSnaps\SkillSnaps.Shared\obj\Debug\net9.0\SkillSnaps.Shared.AssemblyInfoInputs.cache
+C:\Users\Kasutaja\SkillSnaps\SkillSnaps.Shared\obj\Debug\net9.0\SkillSnaps.Shared.AssemblyInfo.cs
+C:\Users\Kasutaja\SkillSnaps\SkillSnaps.Shared\obj\Debug\net9.0\SkillSnaps.Shared.csproj.CoreCompileInputs.cache
+C:\Users\Kasutaja\SkillSnaps\SkillSnaps.Shared\obj\Debug\net9.0\SkillSnaps.Shared.dll
+C:\Users\Kasutaja\SkillSnaps\SkillSnaps.Shared\obj\Debug\net9.0\refint\SkillSnaps.Shared.dll
+C:\Users\Kasutaja\SkillSnaps\SkillSnaps.Shared\obj\Debug\net9.0\SkillSnaps.Shared.pdb
+C:\Users\Kasutaja\SkillSnaps\SkillSnaps.Shared\obj\Debug\net9.0\ref\SkillSnaps.Shared.dll

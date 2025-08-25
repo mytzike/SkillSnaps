@@ -1,0 +1,100 @@
+/* Login/Register form input and button polish */
+input.form-control[b-v8870brvuh], input[type="password"].form-control[b-v8870brvuh] {
+    border: 2px solid #3a0647;
+    border-radius: 5px;
+    padding: 0.5rem 0.75rem;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    box-shadow: none;
+    outline: none;
+    transition: border-color 0.2s;
+}
+input.form-control:focus[b-v8870brvuh], input[type="password"].form-control:focus[b-v8870brvuh] {
+    border-color: #052767;
+}
+
+button.btn[b-v8870brvuh], button.btn-primary[b-v8870brvuh], button.btn-success[b-v8870brvuh] {
+    margin-top: 0.5rem;
+    margin-bottom: 1.2rem;
+    padding: 0.55rem 1.5rem;
+    font-size: 1.08rem;
+    border-radius: 5px;
+    box-shadow: 0 1px 4px rgba(58,6,71,0.07);
+}
+.page[b-v8870brvuh] {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+main[b-v8870brvuh] {
+    flex: 1;
+}
+
+.sidebar[b-v8870brvuh] {
+    background-image: linear-gradient(180deg, rgb(5, 39, 103) 0%, #3a0647 70%);
+}
+
+.top-row[b-v8870brvuh] {
+    background-color: #f7f7f7;
+    border-bottom: 1px solid #d6d5d5;
+    justify-content: flex-end;
+    height: 3.5rem;
+    display: flex;
+    align-items: center;
+}
+
+    .top-row[b-v8870brvuh]  a, .top-row[b-v8870brvuh]  .btn-link {
+        white-space: nowrap;
+        margin-left: 1.5rem;
+        text-decoration: none;
+    }
+
+    .top-row[b-v8870brvuh]  a:hover, .top-row[b-v8870brvuh]  .btn-link:hover {
+        text-decoration: underline;
+    }
+
+    .top-row[b-v8870brvuh]  a:first-child {
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+@media (max-width: 640.98px) {
+    .top-row[b-v8870brvuh] {
+        justify-content: space-between;
+    }
+
+    .top-row[b-v8870brvuh]  a, .top-row[b-v8870brvuh]  .btn-link {
+        margin-left: 0;
+    }
+}
+
+@media (min-width: 641px) {
+    .page[b-v8870brvuh] {
+        flex-direction: row;
+    }
+
+    .sidebar[b-v8870brvuh] {
+        width: 250px;
+        height: 100vh;
+        position: sticky;
+        top: 0;
+    }
+
+    .top-row[b-v8870brvuh] {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+    }
+
+    .top-row.auth[b-v8870brvuh]  a:first-child {
+        flex: 1;
+        text-align: right;
+        width: 0;
+    }
+
+    .top-row[b-v8870brvuh], article[b-v8870brvuh] {
+        padding-left: 2rem !important;
+        padding-right: 1.5rem !important;
+    }
+}

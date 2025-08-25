@@ -1,0 +1,62 @@
+@page "/login"
+@using System.ComponentModel.DataAnnotations
+@using SkillSnaps.Client.Services   
+@using SkillSnaps.Shared.Models
+@using SkillSnaps.Shared.Auth
+@inject AuthService Auth
+@inject NavigationManager Nav
+@inject UserSessionService Session
+@inject PortfolioUserService PortfolioUserService
+
+
+<h3>Login</h3>
+
+<EditForm Model="loginModel" OnValidSubmit="HandleLogin">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+
+    <div>
+        <label>Email:</label>
+        <InputText @bind-Value="loginModel.Email" class="form-control" />
+    </div>
+
+    <div>
+        <label>Password:</label>
+        <InputText @bind-Value="loginModel.Password" type="password" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Login</button>
+</EditForm>
+
+@code {
+    private LoginDto loginModel = new();
+
+    private async Task HandleLogin()
+    {
+        var loginRequest = new LoginDto
+        {
+            Email = loginModel.Email,
+            Password = loginModel.Password
+        };
+
+        var user = await Auth.LoginAsync(loginRequest); // Now returns UserDto
+
+        if (user != null)
+        {
+            Session.UserId = user.Id;
+            Session.Role = user.Roles.FirstOrDefault();
+
+            var portfolioUser = await PortfolioUserService.GetPortfolioUserByIdentityUserIdAsync(user.Id);
+            if (portfolioUser != null)
+                {
+                     Session.PortfolioUserId = portfolioUser.Id; // ✅ Store this for project creation
+            }
+
+            Nav.NavigateTo("/");
+        }
+        else
+        {
+            // Optional: show error message
+        }
+    }
+}
